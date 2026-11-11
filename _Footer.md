@@ -1,1 +1,1 @@
-iclouddr · immagine `ghcr.io/sidimam/iclouddr` · sola lettura da iCloud · BSD-3-Clause
+iclouddr · image `ghcr.io/sidimam/iclouddr` · read-only from iCloud · BSD-3-Clause

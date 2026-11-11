@@ -1,0 +1,44 @@
+# Mail, calendars and contacts
+
+Since 0.2.0 the PIM also copies to the NAS the mail, calendars and contacts of one or more **linked accounts** per person:
+iCloud, Gmail, Outlook or any other IMAP server. Always read-only.
+
+## Where they are configured
+
+In iCloud Dashboard (user page → Linked accounts). The dashboard writes `/config/pim-accounts.json` (mode 600):
+
+```json
+{"accounts": [{"id": "icloud", "type": "icloud", "label": "iCloud", "email": "…", "password": "<app-specific password>",
+               "mail": true, "calendar": true, "contacts": true, "ics": ["https://…"], "exclude": ["Junk"]}]}
+```
+
+- iCloud and Gmail need an **app-specific password** (appleid.apple.com, myaccount.google.com), not the account password.
+- Since 2024 Outlook.com requires OAuth: with a password alone sign-in is refused. For Outlook calendars, use the published
+  ICS link.
+- Passwords only go into temporary files with mode 600 in `/tmp`, removed at the end of the run.
+
+## What it writes
+
+Each account goes to `/icloud/persona/<label>/` (the label is the service name, `iCloud`, `Gmail`, `Outlook`, or the one chosen
+in the dashboard):
+
+| Folder | Format | How |
+|---|---|---|
+| `Posta/` | Maildir | **mbsync** (isync): `Sync Pull`, `Remove None`, `Expunge None`: nothing is ever deleted |
+| `Calendario/<calendar>/` | one `.ics` per event | **vdirsyncer**, server read-only, the server wins |
+| `Contatti/` | one `.vcf` per contact | vdirsyncer, as above |
+
+- **Gmail**: only the folder with the `\All` flag ("All Mail", found over IMAP because its name is localised) is copied. It
+  holds every message once; labels are not copied.
+- **Calendars with an ICS link** (Gmail "secret address in iCal format", Outlook "publish calendar"): downloaded as they are.
+- `exclude`: mail folders to skip (for example `Junk`).
+- A message deleted on the server stays in the Maildir with the `T` (trashed) flag: iCloud Dashboard shows it as "no longer on
+  the server".
+
+## Frequency
+
+- Mail every `PIM_MAIL_INTERVAL` seconds (900).
+- Calendars and contacts every `PIM_DAV_INTERVAL` seconds (3600).
+- "Sync now" in the dashboard creates `/config/pim-run-now` and starts everything right away.
+
+During the run the account status in `pim-status.json` is "in progress" (since 0.2.4); at the end it holds the result.

@@ -1,0 +1,54 @@
+# Troubleshooting
+
+## The Apple session expired
+
+The logs show a request for a two-factor code or authentication errors, in iclouddr and in the PIM. Renew it from iCloud
+Dashboard (`#<user> auth` and then `#<user> 123456` to the Telegram bot, or "Send code" on the web page). The PIM uses the same
+session: it does not need a separate renewal.
+
+## The container reads an empty configuration
+
+`ENV_CONFIG_FILE_PATH=/config/config.yaml` is missing: without it mandarons reads `/app/config.yaml`, which is empty.
+
+## The iCloud Drive run looks stuck
+
+An account with many folders (around 8,500) takes almost an hour just to list them, waiting on Apple for each request: that is
+normal, and CPU stays low. A run that is really stuck stays on the **same** request.
+
+- Since 0.2.5 every request has a time limit (`ICLOUDDR_HTTP_TIMEOUT`), and since 0.2.8 also an overall deadline for the
+  response headers (`ICLOUDDR_HTTP_DEADLINE`, 300 s): a trickling response is closed and retried.
+- To see where it is waiting, `unraid/stackdump.py` samples every thread of the process with `sys.remote_exec`
+  (Python 3.14) without stopping it, and writes the call chains waiting on the network to `/tmp/stack2.txt`:
+
+  ```bash
+  docker cp unraid/stackdump.py iclouddr-<user>:/tmp/stackdump.py
+  docker exec iclouddr-<user> python3 -c "import sys; sys.remote_exec(<PID of main.py>, '/tmp/stackdump.py')"
+  docker exec iclouddr-<user> cat /tmp/stack2.txt
+  ```
+
+  Repeat every 15 seconds for a few minutes: a different folder each time means the run is progressing; the same connection
+  every time means it is stuck.
+- iCloud Dashboard restarts stuck runs on its own (network and CPU idle for 10 minutes, at most 3 times in 6 hours).
+
+## A folder is downloaded again on every run
+
+This happens when iCloud has a folder that changes all the time (for example a work folder synced from a Mac). Add it to
+`drive.ignore` in `make_config.py` and regenerate `config.yaml`.
+
+## Missing notes
+
+Password-protected notes cannot be read: they only appear in `Note/indice.json`. Notes shared with the person by others do not
+appear (CloudKit shared database).
+
+## Outlook account refused
+
+Since 2024 Outlook.com only accepts OAuth. For calendars, use the ICS link published by Outlook.
+
+## Permission denied on the share
+
+PIM exports use modes `777`/`666` since 0.1.1. For older files: `chmod -R a+rwX` on the folder.
+
+## The PIM stopped
+
+The logs show "il modulo PIM è terminato, riparte tra 60 s". It restarts by itself; the error is in `/config/pim-status.json`
+(`error`). Drive and Photos are not affected.

@@ -1,37 +1,37 @@
 # iclouddr
 
-Immagine Docker per scaricare sul NAS di casa (Unraid) **tutto quello che una persona ha su iCloud**, in sola lettura:
+A Docker image that copies **everything a person has in iCloud** to the home NAS (Unraid), read-only:
 
-| Cosa | Da dove | Chi lo fa |
+| What | From | Handled by |
 |---|---|---|
-| iCloud Drive | iCloud | [mandarons/icloud-drive](https://github.com/mandarons/icloud-docker), invariato |
-| Foto (libreria personale e libreria condivisa) | iCloud | mandarons/icloud-drive, invariato |
-| Note e promemoria | iCloud (CloudKit) | modulo **PIM** di questo repository |
-| Posta, calendari e contatti | iCloud, Gmail, Outlook, altro IMAP | modulo PIM (account collegati) |
+| iCloud Drive | iCloud | [mandarons/icloud-drive](https://github.com/mandarons/icloud-docker), unchanged |
+| Photos (personal library and shared library) | iCloud | mandarons/icloud-drive, unchanged |
+| Notes and reminders | iCloud (CloudKit) | the **PIM** module in this repository |
+| Mail, calendars and contacts | iCloud, Gmail, Outlook, any IMAP server | the PIM module (linked accounts) |
 
-Niente viene mai scritto verso Apple o verso gli altri servizi: si scarica soltanto.
+Nothing is ever written back to Apple or to the other services: it only downloads.
 
-L'immagine è `ghcr.io/sidimam/iclouddr:<versione>` (solo `linux/amd64`). Si gestisce da
-[iCloud Dashboard](https://github.com/sidimam/icloud-dashboard), che crea i container, rinnova la sessione Apple con il codice
-a due fattori via Telegram, aggiunge gli account collegati e mostra cosa c'è sul NAS e cosa è ancora su iCloud.
+The image is `ghcr.io/sidimam/iclouddr:<version>` (`linux/amd64` only). It is managed by
+[iCloud Dashboard](https://github.com/sidimam/icloud-dashboard), which creates the containers, renews the Apple session with the
+two-factor code over Telegram, adds linked accounts and shows what is on the NAS and what is still in iCloud.
 
-## Pagine
+## Pages
 
-- [[Architettura]]: come è fatta l'immagine e perché il programma originale resta intatto
-- [[Installazione su Unraid|Installazione-su-Unraid]]: template, cartelle, primo accesso
-- [[Configurazione]]: `config.yaml` unico, variabili d'ambiente
-- [[Dati prodotti|Dati-prodotti]]: cosa finisce sul NAS e in quali file
-- [[Posta, calendari e contatti|Posta-calendari-contatti]]: account collegati
-- [[Aggiornamenti]]: nuove versioni di mandarons/icloud-drive e di questa immagine
-- [[Risoluzione dei problemi|Risoluzione-dei-problemi]]
+- [[Architecture]]: how the image is built and why the original program stays untouched
+- [[Installation on Unraid|Installation-on-Unraid]]: template, folders, first sign-in
+- [[Configuration]]: the shared `config.yaml`, environment variables
+- [[Output files|Output-files]]: what ends up on the NAS and in which files
+- [[Mail, calendars and contacts|Mail-calendars-and-contacts]]: linked accounts
+- [[Updates]]: new versions of mandarons/icloud-drive and of this image
+- [[Troubleshooting]]
 - [[Changelog]]
 
-## In breve
+## In short
 
-- L'immagine parte da `mandarons/icloud-drive` **fissata per digest** e ne lascia intatti codice e avvio.
-- Il modulo PIM è un processo separato con il suo ambiente Python: se si guasta, Drive e Foto continuano.
-- La sessione Apple è una sola, quella di iclouddr: il PIM ne usa una copia e non chiede un secondo 2FA.
-- `sitecustomize.py` aggiunge, senza toccare il codice originale, attese massime sulle richieste HTTP e (dalla 0.2.9)
-  l'elenco di cosa è presente su iCloud.
+- The image starts from `mandarons/icloud-drive` **pinned by digest** and leaves its code and startup untouched.
+- The PIM module is a separate process with its own Python environment: if it fails, Drive and Photos keep running.
+- There is a single Apple session, iclouddr's: the PIM works on a copy and never asks for a second 2FA code.
+- `sitecustomize.py` adds, without changing the original code, time limits on HTTP requests and (since 0.2.9) the list of
+  what is present in iCloud.
 
-Licenza BSD-3-Clause, come l'immagine di partenza (© 2021 Mandar Patil per mandarons/icloud-docker).
+Licensed BSD-3-Clause, like the base image (© 2021 Mandar Patil for mandarons/icloud-docker).

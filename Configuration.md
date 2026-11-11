@@ -1,0 +1,54 @@
+# Configuration
+
+## config.yaml (mandarons/icloud-drive)
+
+`unraid/make_config.py` generates the same configuration for every person. The main choices:
+
+| Key | Value | Effect |
+|---|---|---|
+| `drive.remove_obsolete` | `false` | files deleted from iCloud stay on the NAS |
+| `drive.sync_interval` | `1800` | one iCloud Drive run every 30 minutes |
+| `drive.ignore` | `Documents/Claude`, `Home` | skipped folders; `Home` (the shared family folder) is downloaded by one person only (`--home`) |
+| `photos.sync_interval` | `3600` | one photo run every hour |
+| `photos.remove_obsolete` | `false` | photos deleted from iCloud stay on the NAS |
+| `photos.all_albums` | `false` | no per-album folders: libraries only |
+| `photos.folder_format` | `%Y/%m` | year/month folders |
+| `photos.filename_format` | `simple` | the original file name |
+| `photos.filters.libraries` | `PrimarySync` (+ `SharedSync-…` with `--famiglia`) | personal library, plus the shared one for one person only |
+| `photos.filters.file_sizes` | `original`, `live_video_original`, `original_alt` | original, Live Photo video, RAW or alternative |
+| `app.max_threads` | `4` | parallel downloads |
+| `app.credentials.retry_login_interval` | `600` | retry sign-in every 10 minutes |
+
+Shared iCloud albums (shared streams) are not downloaded: with `all_albums: false` iclouddr skips them.
+
+## Environment variables
+
+### PIM module
+
+| Variable | Default | Effect |
+|---|---|---|
+| `PIM_ENABLED` | `1` | `0` turns the module off: only the original iclouddr runs |
+| `PIM_DEST` | `/icloud/pim` | where notes and reminders are written |
+| `PIM_PERSON` | `/icloud/persona` | the person's folder for linked accounts |
+| `PIM_INTERVAL` | `21600` | seconds between notes and reminders runs (6 hours) |
+| `PIM_MAIL_INTERVAL` | `900` | mail of linked accounts (15 minutes) |
+| `PIM_DAV_INTERVAL` | `3600` | calendars and contacts (1 hour) |
+| `PIM_START_DELAY` | `120` | wait after the container starts |
+| `PIM_ONCE` | | `1` = a single run, then exit (testing) |
+| `PIM_STATUS` | `/config/pim-status.json` | status of the last run |
+| `PIM_ACCOUNTS` | `/config/pim-accounts.json` | linked accounts (written by iCloud Dashboard) |
+| `PIM_RUN_NOW` | `/config/pim-run-now` | if the file exists, the run starts right away |
+| `PIM_SESSION_DIR` | `/config/session_data` | Apple session to copy |
+
+### sitecustomize.py hooks
+
+| Variable | Default | Effect |
+|---|---|---|
+| `ICLOUDDR_HTTP_TIMEOUT` | `30,120` | connect and read timeout (seconds) for requests without one; empty or `0` turns it off |
+| `ICLOUDDR_HTTP_DEADLINE` | `300` | maximum time to receive a response's headers (0.2.8) |
+| `ICLOUDDR_ELENCO` | `1` | `0` does not write the list of what is in iCloud (0.2.9) |
+| `ICLOUDDR_ELENCO_DIR` | `/config` | where to write the list |
+
+### From the original image
+
+`ENV_CONFIG_FILE_PATH=/config/config.yaml` (required), `PUID`, `PGID`, `TZ`.

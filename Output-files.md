@@ -1,0 +1,68 @@
+# Output files
+
+## iCloud Drive and Photos (mandarons)
+
+- `/icloud/drive/…`: the same structure as iCloud Drive, minus the folders in `ignore`.
+- `/icloud/photos/personale/all/<year>/<month>/<original name>` and, for whoever downloads the shared library,
+  `/icloud/photos/famiglia/all/<year>/<month>/…`.
+- With `remove_obsolete: false`, whatever is deleted from iCloud stays on the NAS.
+
+## Notes and reminders (PIM)
+
+In `/icloud/pim` (folder and file names are in Italian):
+
+| Path | Contents |
+|---|---|
+| `Note/<folder>/<title>.html` | each note as an HTML page, with images and attachments in `_allegati/` next to it |
+| `Note/indice.json` | list of notes, of password-protected ones (unreadable, listed only) and of errors |
+| `Promemoria/<list>.json` | every field of every reminder; alarms, tags and recurrence only for open ones (each costs one request) |
+| `Promemoria/<list>.md` | the same list to read, with checkboxes and due dates in Italian format |
+
+- Two notes with the same title in the same folder no longer overwrite each other (0.2.1).
+- The `Note` folder is replaced as a whole only after a successful run. Temporary `pim-note-…` copies left half-done by a
+  restart are removed on the next run (0.2.7).
+- Reminder lists deleted in iCloud disappear here too. Keep a never-deleting copy if you want history (at home: the USB
+  backup disk).
+
+## Shared items (0.2.6)
+
+On every run the PIM asks Apple what the person shares with others and writes it to `/config/pim-status.json`, key
+`condivisi`:
+
+- **notes**: the note or its folder has a `Share` record; in the index the entry has `"shared": true`;
+- **reminder lists**: the list has a `Share` record; the list's JSON has `"condivisa": true`;
+- **iCloud Drive**: items with `shareID` / `share: FROM_ME`, and also folders shared *with* the person (`share: TO_ME`).
+  It only descends into folders with `shareCount` > 0, so it takes a few seconds.
+
+Notes and lists that others share with the person live in CloudKit's shared database and do not appear here.
+iCloud Dashboard shows shared items in blue.
+
+## List of what is in iCloud (0.2.9)
+
+At the end of a run `sitecustomize.py` writes:
+
+- `/config/elenco-icloud-drive.json.gz`
+- `/config/elenco-icloud-foto.json.gz`
+
+Format: `{"kind": "drive" | "foto", "when": <epoch>, "files": ["/icloud/…", …]}`, with container paths.
+
+- With `remove_obsolete: false` you can no longer tell from the folder what is still in iCloud: the list does.
+- If a photo library could not be read, the photo list is **not** updated, because it would be incomplete.
+- Folders in `ignore` are not listed.
+
+iCloud Dashboard (≥ 3.21) uses it for the "in iCloud / no longer in iCloud / NAS only" icon next to every file and photo.
+
+## Linked accounts
+
+See [[Mail, calendars and contacts|Mail-calendars-and-contacts]].
+
+## Status files in /config
+
+| File | Written by | Contents |
+|---|---|---|
+| `icloud.log` | mandarons | Drive and Photos log |
+| `session_data/` | mandarons | Apple session |
+| `pim-status.json` | PIM | result, duration and counts of the last run, errors, shared items, account status |
+| `pim-accounts.json` | iCloud Dashboard | linked accounts, with app-specific passwords (mode 600) |
+| `pim-state/` | PIM | mbsync and vdirsyncer state |
+| `elenco-icloud-*.json.gz` | sitecustomize | what is in iCloud |

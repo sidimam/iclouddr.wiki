@@ -1,15 +1,15 @@
 **[[iclouddr|Home]]**
 
-- [[Architettura]]
-- [[Installazione su Unraid|Installazione-su-Unraid]]
-- [[Configurazione]]
-- [[Dati prodotti|Dati-prodotti]]
-- [[Posta, calendari e contatti|Posta-calendari-contatti]]
-- [[Aggiornamenti]]
-- [[Risoluzione dei problemi|Risoluzione-dei-problemi]]
+- [[Architecture]]
+- [[Installation on Unraid|Installation-on-Unraid]]
+- [[Configuration]]
+- [[Output files|Output-files]]
+- [[Mail, calendars and contacts|Mail-calendars-and-contacts]]
+- [[Updates]]
+- [[Troubleshooting]]
 - [[Changelog]]
 
-**Collegati**
+**Related**
 
 - [iCloud Dashboard](https://github.com/sidimam/icloud-dashboard)
 - [mandarons/icloud-docker](https://github.com/mandarons/icloud-docker)
