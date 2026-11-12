@@ -52,3 +52,12 @@ PIM exports use modes `777`/`666` since 0.1.1. For older files: `chmod -R a+rwX`
 
 The logs show "il modulo PIM è terminato, riparte tra 60 s". It restarts by itself; the error is in `/config/pim-status.json`
 (`error`). Drive and Photos are not affected.
+
+## NAS busy and Immich full of "duplicate key … asset_ownerId_libraryId_checksum_idx" after recreating a container
+
+Before 0.2.11 the original entrypoint ran `chown -R abc:abc /icloud` whenever the container was created from scratch
+(the `/icloud` folder inside a new container belongs to root). The chown went through every mount, so every photo got a new
+ctime and Immich's library watcher queued one `LibrarySyncFiles` job per file; each one fails because the asset already
+exists. Nothing is lost, but the NAS stays busy until the queue drains. Fix: update to 0.2.11 or later. To drain the queue
+at once: Immich → Administration → Jobs → Library → Clear (or `PUT /api/jobs/library {"command":"empty"}`), then scan the
+libraries so real new photos are imported.
