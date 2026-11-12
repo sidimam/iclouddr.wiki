@@ -2,6 +2,7 @@
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2.10 | 2026-11-12 | Notes, reminders and contacts once a day (`PIM_INTERVAL` and the new `PIM_CONTACTS_INTERVAL` default to 86400); calendars stay hourly (`PIM_DAV_INTERVAL`) |
 | 0.2.9 | 2026-11-09 | At the end of a run, writes the list of files and photos present in iCloud (`/config/elenco-icloud-{drive,foto}.json.gz`), used by iCloud Control for the "in iCloud / NAS only" icon |
 | — | 2026-11-08 | `make_config.py` ignores `Documents/Claude`; `unraid/stackdump.py` samples a run with `sys.remote_exec` |
 | 0.2.8 | 2026-11-06 | Overall deadline (`ICLOUDDR_HTTP_DEADLINE`, 300 s) for response headers: trickling responses from Apple no longer stall the iCloud Drive run |

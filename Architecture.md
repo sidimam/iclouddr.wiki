@@ -61,9 +61,10 @@ Every hook sits inside a `try`: an error there never prevents iclouddr from star
 
 | Job | Interval | File |
 |---|---|---|
-| Notes, reminders, shared items | `PIM_INTERVAL` (6 h) | `pim.py`, `condivisi.py` |
+| Notes, reminders, shared items | `PIM_INTERVAL` (24 h) | `pim.py`, `condivisi.py` |
 | Mail of linked accounts | `PIM_MAIL_INTERVAL` (15 min) | `accounts_sync.py` |
-| Calendars and contacts of linked accounts | `PIM_DAV_INTERVAL` (1 h) | `accounts_sync.py` |
+| Calendars of linked accounts | `PIM_DAV_INTERVAL` (1 h) | `accounts_sync.py` |
+| Contacts of linked accounts | `PIM_CONTACTS_INTERVAL` (24 h) | `accounts_sync.py` |
 
 The file `/config/pim-run-now` (created by the "Sync now" button in iCloud Control) starts everything right away.
 The status of every run goes to `/config/pim-status.json`.

@@ -30,9 +30,10 @@ Shared iCloud albums (shared streams) are not downloaded: with `all_albums: fals
 | `PIM_ENABLED` | `1` | `0` turns the module off: only the original iclouddr runs |
 | `PIM_DEST` | `/icloud/pim` | where notes and reminders are written |
 | `PIM_PERSON` | `/icloud/persona` | the person's folder for linked accounts |
-| `PIM_INTERVAL` | `21600` | seconds between notes and reminders runs (6 hours) |
+| `PIM_INTERVAL` | `86400` | seconds between notes and reminders runs (24 hours since 0.2.10; 6 hours before) |
 | `PIM_MAIL_INTERVAL` | `900` | mail of linked accounts (15 minutes) |
-| `PIM_DAV_INTERVAL` | `3600` | calendars and contacts (1 hour) |
+| `PIM_DAV_INTERVAL` | `3600` | calendars (1 hour) |
+| `PIM_CONTACTS_INTERVAL` | `86400` | contacts (24 hours; separate from calendars since 0.2.10) |
 | `PIM_START_DELAY` | `120` | wait after the container starts |
 | `PIM_ONCE` | | `1` = a single run, then exit (testing) |
 | `PIM_STATUS` | `/config/pim-status.json` | status of the last run |

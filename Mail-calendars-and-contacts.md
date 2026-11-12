@@ -38,7 +38,7 @@ in the dashboard):
 ## Frequency
 
 - Mail every `PIM_MAIL_INTERVAL` seconds (900).
-- Calendars and contacts every `PIM_DAV_INTERVAL` seconds (3600).
+- Calendars every `PIM_DAV_INTERVAL` seconds (3600), contacts every `PIM_CONTACTS_INTERVAL` seconds (86400, since 0.2.10).
 - "Sync now" in the dashboard creates `/config/pim-run-now` and starts everything right away.
 
 During the run the account status in `pim-status.json` is "in progress" (since 0.2.4); at the end it holds the result.
