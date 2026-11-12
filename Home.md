@@ -12,7 +12,7 @@ A Docker image that copies **everything a person has in iCloud** to the home NAS
 Nothing is ever written back to Apple or to the other services: it only downloads.
 
 The image is `ghcr.io/sidimam/iclouddr:<version>` (`linux/amd64` only). It is managed by
-[iCloud Dashboard](https://github.com/sidimam/icloud-dashboard), which creates the containers, renews the Apple session with the
+[iCloud Control](https://github.com/sidimam/icloud-control), which creates the containers, renews the Apple session with the
 two-factor code over Telegram, adds linked accounts and shows what is on the NAS and what is still in iCloud.
 
 ## Pages

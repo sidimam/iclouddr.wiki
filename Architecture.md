@@ -35,7 +35,7 @@ The PIM waits `PIM_START_DELAY` seconds (120) before its first run, so iclouddr 
 
 ## Apple session
 
-There is one session only, iclouddr's, in `/config/session_data`, renewed with 2FA from iCloud Dashboard. On every run the
+There is one session only, iclouddr's, in `/config/session_data`, renewed with 2FA from iCloud Control. On every run the
 PIM makes a **copy in `/tmp`**, adds the `….cookiejar` file pyicloud expects and works on that copy: it never rewrites
 iclouddr's session files and never asks for a second code. When the session expires it is renewed once and works for both.
 
@@ -65,5 +65,5 @@ Every hook sits inside a `try`: an error there never prevents iclouddr from star
 | Mail of linked accounts | `PIM_MAIL_INTERVAL` (15 min) | `accounts_sync.py` |
 | Calendars and contacts of linked accounts | `PIM_DAV_INTERVAL` (1 h) | `accounts_sync.py` |
 
-The file `/config/pim-run-now` (created by the "Sync now" button in iCloud Dashboard) starts everything right away.
+The file `/config/pim-run-now` (created by the "Sync now" button in iCloud Control) starts everything right away.
 The status of every run goes to `/config/pim-status.json`.

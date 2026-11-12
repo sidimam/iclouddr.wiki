@@ -5,7 +5,7 @@ iCloud, Gmail, Outlook or any other IMAP server. Always read-only.
 
 ## Where they are configured
 
-In iCloud Dashboard (user page → Linked accounts). The dashboard writes `/config/pim-accounts.json` (mode 600):
+In iCloud Control (user page → Linked accounts). The dashboard writes `/config/pim-accounts.json` (mode 600):
 
 ```json
 {"accounts": [{"id": "icloud", "type": "icloud", "label": "iCloud", "email": "…", "password": "<app-specific password>",
@@ -32,7 +32,7 @@ in the dashboard):
   holds every message once; labels are not copied.
 - **Calendars with an ICS link** (Gmail "secret address in iCal format", Outlook "publish calendar"): downloaded as they are.
 - `exclude`: mail folders to skip (for example `Junk`).
-- A message deleted on the server stays in the Maildir with the `T` (trashed) flag: iCloud Dashboard shows it as "no longer on
+- A message deleted on the server stays in the Maildir with the `T` (trashed) flag: iCloud Control shows it as "no longer on
   the server".
 
 ## Frequency

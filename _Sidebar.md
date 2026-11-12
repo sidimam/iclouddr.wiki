@@ -11,5 +11,5 @@
 
 **Related**
 
-- [iCloud Dashboard](https://github.com/sidimam/icloud-dashboard)
+- [iCloud Control](https://github.com/sidimam/icloud-control)
 - [mandarons/icloud-docker](https://github.com/mandarons/icloud-docker)

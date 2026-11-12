@@ -28,7 +28,7 @@ normal, and CPU stays low. A run that is really stuck stays on the **same** requ
 
   Repeat every 15 seconds for a few minutes: a different folder each time means the run is progressing; the same connection
   every time means it is stuck.
-- iCloud Dashboard restarts stuck runs on its own (network and CPU idle for 10 minutes, at most 3 times in 6 hours).
+- iCloud Control restarts stuck runs on its own (network and CPU idle for 10 minutes, at most 3 times in 6 hours).
 
 ## A folder is downloaded again on every run
 

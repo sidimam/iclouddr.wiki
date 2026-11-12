@@ -35,7 +35,7 @@ On every run the PIM asks Apple what the person shares with others and writes it
   It only descends into folders with `shareCount` > 0, so it takes a few seconds.
 
 Notes and lists that others share with the person live in CloudKit's shared database and do not appear here.
-iCloud Dashboard shows shared items in blue.
+iCloud Control shows shared items in blue.
 
 ## List of what is in iCloud (0.2.9)
 
@@ -50,7 +50,7 @@ Format: `{"kind": "drive" | "foto", "when": <epoch>, "files": ["/icloud/…", �
 - If a photo library could not be read, the photo list is **not** updated, because it would be incomplete.
 - Folders in `ignore` are not listed.
 
-iCloud Dashboard (≥ 3.21) uses it for the "in iCloud / no longer in iCloud / NAS only" icon next to every file and photo.
+iCloud Control (≥ 3.21) uses it for the "in iCloud / no longer in iCloud / NAS only" icon next to every file and photo.
 
 ## Linked accounts
 
@@ -63,6 +63,6 @@ See [[Mail, calendars and contacts|Mail-calendars-and-contacts]].
 | `icloud.log` | mandarons | Drive and Photos log |
 | `session_data/` | mandarons | Apple session |
 | `pim-status.json` | PIM | result, duration and counts of the last run, errors, shared items, account status |
-| `pim-accounts.json` | iCloud Dashboard | linked accounts, with app-specific passwords (mode 600) |
+| `pim-accounts.json` | iCloud Control | linked accounts, with app-specific passwords (mode 600) |
 | `pim-state/` | PIM | mbsync and vdirsyncer state |
 | `elenco-icloud-*.json.gz` | sitecustomize | what is in iCloud |

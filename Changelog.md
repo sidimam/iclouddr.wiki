@@ -2,7 +2,7 @@
 
 | Version | Date | Changes |
 |---|---|---|
-| 0.2.9 | 2026-11-09 | At the end of a run, writes the list of files and photos present in iCloud (`/config/elenco-icloud-{drive,foto}.json.gz`), used by iCloud Dashboard for the "in iCloud / NAS only" icon |
+| 0.2.9 | 2026-11-09 | At the end of a run, writes the list of files and photos present in iCloud (`/config/elenco-icloud-{drive,foto}.json.gz`), used by iCloud Control for the "in iCloud / NAS only" icon |
 | — | 2026-11-08 | `make_config.py` ignores `Documents/Claude`; `unraid/stackdump.py` samples a run with `sys.remote_exec` |
 | 0.2.8 | 2026-11-06 | Overall deadline (`ICLOUDDR_HTTP_DEADLINE`, 300 s) for response headers: trickling responses from Apple no longer stall the iCloud Drive run |
 | 0.2.7 | 2026-11-06 | Note exports left half-done by a restart (`pim-note-…`) are removed on the next run |

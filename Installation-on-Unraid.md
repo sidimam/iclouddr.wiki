@@ -1,6 +1,6 @@
 # Installation on Unraid
 
-One container per person, named `iclouddr-<user>`. The easiest way is to create it from iCloud Dashboard
+One container per person, named `iclouddr-<user>`. The easiest way is to create it from iCloud Control
 (Administration → new user), which writes the template and the configuration. By hand:
 
 ## Template
@@ -50,7 +50,7 @@ Unraid has no `python3`: run the script from a Mac, or inside a container that h
 ## First sign-in
 
 1. Start the container: iclouddr asks for the password and the two-factor code.
-2. From iCloud Dashboard: `#<user> auth` to the Telegram bot, then `#<user> 123456` with the code shown on the Apple devices
+2. From iCloud Control: `#<user> auth` to the Telegram bot, then `#<user> 123456` with the code shown on the Apple devices
    (or "Send code" on the web page).
 3. The session lasts about 90 days (`HSA-TRUST` cookie); the dashboard warns before it expires.
 

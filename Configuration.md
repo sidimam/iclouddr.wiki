@@ -36,7 +36,7 @@ Shared iCloud albums (shared streams) are not downloaded: with `all_albums: fals
 | `PIM_START_DELAY` | `120` | wait after the container starts |
 | `PIM_ONCE` | | `1` = a single run, then exit (testing) |
 | `PIM_STATUS` | `/config/pim-status.json` | status of the last run |
-| `PIM_ACCOUNTS` | `/config/pim-accounts.json` | linked accounts (written by iCloud Dashboard) |
+| `PIM_ACCOUNTS` | `/config/pim-accounts.json` | linked accounts (written by iCloud Control) |
 | `PIM_RUN_NOW` | `/config/pim-run-now` | if the file exists, the run starts right away |
 | `PIM_SESSION_DIR` | `/config/session_data` | Apple session to copy |
 
