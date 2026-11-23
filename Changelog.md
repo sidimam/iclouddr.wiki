@@ -2,6 +2,7 @@
 
 | Version | Date | Changes |
 |---|---|---|
+| 0.2.12 | 2026-11-23 | Gmail contacts: Google CardDAV (`https://www.googleapis.com/carddav/v1/principals/{email}/lists/`) with the same app-specific password as IMAP. Before, a Gmail account with contacts only stayed "pending" forever: there was no CardDAV preset and the empty result was recorded as a successful run. An account without a CardDAV address now reports an error |
 | 0.2.11 | 2026-11-12 | At startup `/icloud` is given to `PUID:PGID` (not recursively) before the original entrypoint: otherwise its `chown -R abc:abc /icloud` ran on every freshly created container and went through all the mounts, changing the ctime of every photo and document, so Immich's watcher queued them all again (130,000 failing `LibrarySyncFiles` jobs on 12/11/2026) |
 | 0.2.10 | 2026-11-12 | Notes, reminders and contacts once a day (`PIM_INTERVAL` and the new `PIM_CONTACTS_INTERVAL` default to 86400); calendars stay hourly (`PIM_DAV_INTERVAL`) |
 | 0.2.9 | 2026-11-09 | At the end of a run, writes the list of files and photos present in iCloud (`/config/elenco-icloud-{drive,foto}.json.gz`), used by iCloud Control for the "in iCloud / NAS only" icon |

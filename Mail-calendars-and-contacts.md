@@ -30,6 +30,10 @@ in the dashboard):
 
 - **Gmail**: only the folder with the `\All` flag ("All Mail", found over IMAP because its name is localised) is copied. It
   holds every message once; labels are not copied.
+- **Gmail contacts** (since 0.2.12): Google CardDAV, `https://www.googleapis.com/carddav/v1/principals/<email>/lists/`, with
+  the same app-specific password. Gmail calendars still come only from the ICS link.
+- Contacts need a CardDAV address: for Outlook and generic IMAP accounts, "Contacts" ends in an error instead of a silent
+  success.
 - **Calendars with an ICS link** (Gmail "secret address in iCal format", Outlook "publish calendar"): downloaded as they are.
 - `exclude`: mail folders to skip (for example `Junk`).
 - A message deleted on the server stays in the Maildir with the `T` (trashed) flag: iCloud Control shows it as "no longer on

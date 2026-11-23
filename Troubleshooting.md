@@ -61,3 +61,9 @@ ctime and Immich's library watcher queued one `LibrarySyncFiles` job per file; e
 exists. Nothing is lost, but the NAS stays busy until the queue drains. Fix: update to 0.2.11 or later. To drain the queue
 at once: Immich → Administration → Jobs → Library → Clear (or `PUT /api/jobs/library {"command":"empty"}`), then scan the
 libraries so real new photos are imported.
+
+## A Gmail account with contacts only stays "pending"
+
+Before 0.2.12 there was no CardDAV address for Gmail: the run logged `Gmail - …: contatti {'when': …, 'seconds': 0, 'ok': True}`
+without a count and no `<person>/Gmail` folder appeared. Update to 0.2.12 or later and press "Sync now": the contacts land in
+`<person>/Gmail/Contatti/default/`.
