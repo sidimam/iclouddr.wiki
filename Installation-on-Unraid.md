@@ -7,7 +7,7 @@ One container per person, named `iclouddr-<user>`. The easiest way is to create 
 
 | Field | Value |
 |---|---|
-| Repository | `ghcr.io/sidimam/iclouddr:0.2.10` (always an exact version, never `latest`) |
+| Repository | `ghcr.io/sidimam/iclouddr:0.2.13` (always an exact version, never `latest`) |
 | Network | `bridge`, no published ports |
 | Shell | `sh` |
 

@@ -24,10 +24,10 @@ The **"Immagine Docker"** workflow (`.github/workflows/docker.yml`) builds and p
 `latest` and `sha-…`) and on every `v*` tag (tag `X.Y.Z`). `linux/amd64` only, like the base image.
 
 ```bash
-git tag v0.2.10 && git push origin v0.2.10
+git tag v0.2.13 && git push origin v0.2.13
 ```
 
-Unraid templates always use the exact version (`ghcr.io/sidimam/iclouddr:0.2.10`), never `latest`: a push never changes the
+Unraid templates always use the exact version (`ghcr.io/sidimam/iclouddr:0.2.13`), never `latest`: a push never changes the
 containers unless you decide so.
 
 ## Rolling back

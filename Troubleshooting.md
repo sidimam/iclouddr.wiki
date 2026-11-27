@@ -67,3 +67,10 @@ libraries so real new photos are imported.
 Before 0.2.12 there was no CardDAV address for Gmail: the run logged `Gmail - …: contatti {'when': …, 'seconds': 0, 'ok': True}`
 without a count and no `<person>/Gmail` folder appeared. Update to 0.2.12 or later and press "Sync now": the contacts land in
 `<person>/Gmail/Contatti/default/`.
+
+## Mail stopped with "far side box … cannot be opened anymore"
+
+A mail folder was moved, renamed or deleted in iCloud, and the local copy still had it. Before 0.2.13 mbsync stopped on every
+run (and the error also stopped the account's contacts). Update to 0.2.13 or later: only the folders the server has now are
+synced, and the old local folder stays as an archive. Nothing has to be deleted by hand.
+

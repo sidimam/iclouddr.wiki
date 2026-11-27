@@ -36,6 +36,10 @@ in the dashboard):
   success.
 - **Calendars with an ICS link** (Gmail "secret address in iCal format", Outlook "publish calendar"): downloaded as they are.
 - `exclude`: mail folders to skip (for example `Junk`).
+- **Folders moved or deleted in iCloud** (since 0.2.13): only the folders the server lists now are synced. The old copy
+  stays on the NAS as an archive; before, mbsync stopped every run with "far side box … cannot be opened anymore".
+- **One error per service** (since 0.2.13): `pim-status.json` has `errors` (`mail`, `calendar`, `contacts`) for each account, so
+  a mail error no longer stops calendars and contacts. `error` still holds all of them joined.
 - A message deleted on the server stays in the Maildir with the `T` (trashed) flag: iCloud Control shows it as "no longer on
   the server".
 
