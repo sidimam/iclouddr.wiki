@@ -8,13 +8,13 @@
 |---|---|---|
 | `drive.remove_obsolete` | `false` | files deleted from iCloud stay on the NAS |
 | `drive.sync_interval` | `1800` | one iCloud Drive run every 30 minutes |
-| `drive.ignore` | `Documents/Claude`, `Home` | skipped folders; `Home` (the shared family folder) is downloaded by one person only (`--home`) |
+| `drive.ignore` | none (`--ignore`, repeatable) | skipped folders, for example a shared folder that another person already downloads |
 | `photos.sync_interval` | `3600` | one photo run every hour |
 | `photos.remove_obsolete` | `false` | photos deleted from iCloud stay on the NAS |
 | `photos.all_albums` | `false` | no per-album folders: libraries only |
 | `photos.folder_format` | `%Y/%m` | year/month folders |
 | `photos.filename_format` | `simple` | the original file name |
-| `photos.filters.libraries` | `PrimarySync` (+ `SharedSync-…` with `--famiglia`) | personal library, plus the shared one for one person only |
+| `photos.filters.libraries` | `PrimarySync` (+ `SharedSync-…` with `--shared-library`) | personal library, plus a shared one for one person only (`--famiglia ID` is kept as an alias for `--shared-library ID --shared-dest famiglia`) |
 | `photos.filters.file_sizes` | `original`, `live_video_original`, `original_alt` | original, Live Photo video, RAW or alternative |
 | `app.max_threads` | `4` | parallel downloads |
 | `app.credentials.retry_login_interval` | `600` | retry sign-in every 10 minutes |
@@ -22,6 +22,14 @@
 Shared iCloud albums (shared streams) are not downloaded: with `all_albums: false` iclouddr skips them.
 
 ## Environment variables
+
+### First start (0.2.14)
+
+| Variable | Default | Effect |
+|---|---|---|
+| `APPLE_ID` | | if `/config/config.yaml` is missing, generate it for this Apple ID |
+| `PERSONA` | the Apple ID | name in the header of the generated file |
+| `ICLOUD_IGNORE` | | comma-separated iCloud Drive folders to skip |
 
 ### PIM module
 
