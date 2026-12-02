@@ -26,6 +26,7 @@ in the dashboard):
 |---|---|---|
 | `Posta/` | Maildir | **mbsync** (isync): `Sync Pull`, `Remove None`, `Expunge None`: nothing is ever deleted |
 | `Calendario/<calendar>/` | one `.ics` per event | **vdirsyncer**, server read-only, the server wins |
+| `Calendario/<calendar>/color` | the calendar's colour in Apple, e.g. `#FF2968FF` (0.2.16) | vdirsyncer `metasync`, next to `displayname` |
 | `Contatti/` | one `.vcf` per contact | vdirsyncer, as above |
 
 - **Gmail**: only the folder with the `\All` flag ("All Mail", found over IMAP because its name is localised) is copied. It
