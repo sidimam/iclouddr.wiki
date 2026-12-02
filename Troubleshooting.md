@@ -74,3 +74,9 @@ A mail folder was moved, renamed or deleted in iCloud, and the local copy still 
 run (and the error also stopped the account's contacts). Update to 0.2.13 or later: only the folders the server has now are
 synced, and the old local folder stays as an archive. Nothing has to be deleted by hand.
 
+## Appdata Backup says the container "did not stop"
+
+Up to 0.2.14 every `docker stop` took 10 seconds and ended in a kill (exit 137), because the PID 1 shell ignored SIGTERM. If
+the stop arrived while a run was starting, the kill could take longer than Appdata Backup waits: the container was not
+backed up and was left stopped. Update to 0.2.15 or later (stop in under a second, exit 143). Until then, start the container
+again by hand after such an alert.
