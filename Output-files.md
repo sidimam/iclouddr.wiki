@@ -15,10 +15,14 @@ In `/icloud/pim` (folder and file names are in Italian):
 |---|---|
 | `Note/<folder>/<title>.html` | each note as an HTML page, with images and attachments in `_allegati/` next to it |
 | `Note/indice.json` | list of notes, of password-protected ones (unreadable, listed only) and of errors |
-| `Promemoria/<list>.json` | every field of every reminder; alarms, tags and recurrence only for open ones (each costs one request) |
+| `Promemoria/<list>.json` | every field of every reminder; alarms, tags and recurrence only for open ones (each costs one request). Top-level keys: `lista`, `id`, `condivisa`, `colore`, `colore_sistema` |
 | `Promemoria/<list>.md` | the same list to read, with checkboxes and due dates in Italian format |
 
 - Two notes with the same title in the same folder no longer overwrite each other (0.2.1).
+- Each reminder list carries its Apple colour (0.2.17), read from the `Color` field of the list's CloudKit record:
+  `colore` is the hex value `#rrggbb` (from `daHexString`, or from the red/green/blue channels if that is missing) and
+  `colore_sistema` the Apple system colour name (`yellow`, `green`, `blue`…), or `null` for a custom colour. Lists that never
+  had a colour chosen have `null` in both (blue in the app).
 - The `Note` folder is replaced as a whole only after a successful run. Temporary `pim-note-…` copies left half-done by a
   restart are removed on the next run (0.2.7).
 - Reminder lists deleted in iCloud disappear here too. Keep a never-deleting copy if you want history (at home: the USB
