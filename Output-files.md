@@ -56,6 +56,37 @@ Format: `{"kind": "drive" | "foto", "when": <epoch>, "files": ["/icloud/…", �
 
 iCloud Control (≥ 3.21) uses it for the "in iCloud / no longer in iCloud / NAS only" icon next to every file and photo.
 
+Since 0.3.0 the list has `"version": 2` and says whether it can be trusted: `complete` is `false` when a file, an album or a
+folder raised an error during the run (mandarons skips them with `except Exception: pass`, so they would be missing from the
+list without anyone knowing); `errors` (first 50) and `n_errors` say which. The Drive list also has `ignore` (excluded
+folders) and `meta` (`{path: [size, iCloud modification time]}`). iCloud Control never treats a missing item as deleted
+unless the list is complete.
+
+## Deleted in iCloud: set aside, never deleted (0.3.0)
+
+Notes, reminders, calendars and contacts are an exact copy of the cloud. Before 0.3.0 something deleted in iCloud (or
+Gmail, Outlook) disappeared from the NAS on the next run, with no bin. Since 0.3.0 `pim/cancellati.py` moves it first to
+
+    <base>/.cancellati-da-icloud/<scope>/<YYYY-MM-DD_HHMMSS>/<original path>
+
+with a `manifest.json` (original path, id, title, list or collection, time). Nothing is deleted there: iCloud Control shows
+it in its Compare page and, only when asked, moves it to its bin with the chosen retention.
+
+| Scope | Base | How a deletion is detected |
+|---|---|---|
+| `note` | person's PIM folder | note of the previous export (`Note/indice.json`) no longer in iCloud; attachments copied |
+| `promemoria` | person's PIM folder | reminder no longer in any list (a moved reminder does not count); empty list gone, unless renamed (same id) |
+| `calendario`, `contatti` | account folder | hard-link snapshot before vdirsyncer; after a successful run, files that are gone were deleted on the server |
+
+Safety: if iCloud returns no notes or no lists at all while the NAS has some, the export stops (`ElencoSospetto`) and the
+copy is left as it is; if vdirsyncer fails nothing is concluded; the snapshot is always removed. `pim-status.json` has
+`da_parte` with the count per scope.
+
+**Mail.** At the end of each run `sync_mail` counts the messages of each server folder (IMAP `STATUS`, nothing downloaded)
+and writes `/config/inventario/posta-<account>.json` (`completo`, `cartelle` with `messaggi` and `uidvalidity`). iCloud
+Control compares it with the Maildir copy: a message deleted on the server already has the `T` flag (mbsync with
+`Expunge None`); a folder the server no longer has must be confirmed by two complete counts in a row.
+
 ## Linked accounts
 
 See [[Mail, calendars and contacts|Mail-calendars-and-contacts]].
@@ -66,7 +97,8 @@ See [[Mail, calendars and contacts|Mail-calendars-and-contacts]].
 |---|---|---|
 | `icloud.log` | mandarons | Drive and Photos log |
 | `session_data/` | mandarons | Apple session |
-| `pim-status.json` | PIM | result, duration and counts of the last run, errors, shared items, account status |
+| `pim-status.json` | PIM | result, duration and counts of the last run, errors, shared items, account status, items set aside (`da_parte`, 0.3.0) |
+| `inventario/posta-<account>.json` | PIM (0.3.0) | message count of each server folder, for the mail comparison in iCloud Control |
 | `pim-accounts.json` | iCloud Control | linked accounts, with app-specific passwords (mode 600) |
 | `pim-state/` | PIM | mbsync and vdirsyncer state |
 | `elenco-icloud-*.json.gz` | sitecustomize | what is in iCloud |
