@@ -62,6 +62,11 @@ list without anyone knowing); `errors` (first 50) and `n_errors` say which. The 
 folders) and `meta` (`{path: [size, iCloud modification time]}`). iCloud Control never treats a missing item as deleted
 unless the list is complete.
 
+Since 0.3.1 every error carries its path: `incomplete_paths` lists the folders and files the run could not read, and only
+what is below them stays "to be checked"; the rest of the list is valid (`complete: true`). Real case: in the `Passwords`
+folder shared by Simone, Apple answers 400 to the others when they list `Passwords/<person>`, on every run. An error with
+no path (the root, a photo album) or more than 500 paths still makes the whole list incomplete.
+
 ## Deleted in iCloud: set aside, never deleted (0.3.0)
 
 Notes, reminders, calendars and contacts are an exact copy of the cloud. Before 0.3.0 something deleted in iCloud (or
