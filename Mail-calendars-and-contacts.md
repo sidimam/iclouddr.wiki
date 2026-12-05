@@ -32,7 +32,7 @@ in the dashboard):
 - **Gmail**: only the folder with the `\All` flag ("All Mail", found over IMAP because its name is localised) is copied. It
   holds every message once; labels are not copied.
 - **Gmail contacts** (since 0.2.12): Google CardDAV, `https://www.googleapis.com/carddav/v1/principals/<email>/lists/`, with
-  the same app-specific password. Gmail calendars still come only from the ICS link.
+  the same app-specific password. Gmail calendars still come only from the ICS link. With OAuth (since 0.4.2) contacts and calendars come from the read-only People and Calendar APIs instead: Google serves CalDAV/CardDAV only with write scopes.
 - Contacts need a CardDAV address: for Outlook and generic IMAP accounts, "Contacts" ends in an error instead of a silent
   success.
 - **Calendars with an ICS link** (Gmail "secret address in iCal format", Outlook "publish calendar"): downloaded as they are.
@@ -56,8 +56,8 @@ registered once by the administrator: see `docs/oauth-registrazione.md` in the i
 | Mail | `Posta/<folder>/` (INBOX = Inbox), Maildir, Graph delta queries | `Posta/[Gmail]/Tutti i messaggi/`: the same folder as the IMAP copy, messages already there are not downloaded again (Message-ID) |
 | Files | `One Drive/<path>` | `Google Drive/<path>`; Docs/Sheets/Slides exported to .docx/.xlsx/.pptx, Drawings to .pdf |
 | Notes | `One Drive/OneNote/<notebook>/<group>/<section>/<page>.html`, images and attachments in `<page>_file/` | — |
-| Calendars | `Calendario/<calendar>/*.ics` converted from Graph (recurrences as RRULE; single modified occurrences are not) | Google CalDAV with the token: original `.ics` files |
-| Contacts | `Contatti/<address book>/*.vcf` (vCard 3.0) | Google CardDAV with the token, `Contatti/default/` |
+| Calendars | `Calendario/<calendar>/*.ics` converted from Graph (recurrences as RRULE; single modified occurrences are not) | read-only Google Calendar API converted to `.ics` (since 0.4.2; a series and its exceptions in one file, cancelled occurrences as EXDATE) |
+| Contacts | `Contatti/<address book>/*.vcf` (vCard 3.0) | read-only People API, `Contatti/default/` (since 0.4.2; same file names as with CardDAV) |
 
 - Scopes: Graph `Mail.Read Files.Read Notes.Read Calendars.Read Contacts.Read offline_access User.Read`; Google
   `gmail.readonly drive.readonly calendar.readonly contacts.readonly openid email`. No write scope.
