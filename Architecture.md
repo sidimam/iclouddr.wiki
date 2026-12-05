@@ -3,7 +3,7 @@
 ```
 container iclouddr-<person>
 ├── /usr/local/bin/pim-entrypoint.sh      starts the PIM in the background, then execs the original startup
-│   ├── PIM module  (/opt/pim/venv, pyicloud 2026.10.1, vdirsyncer 0.19.3, mbsync)
+│   ├── PIM module  (/opt/pim/venv, pyicloud 2026.11.2, vdirsyncer 0.21.0, mbsync)
 │   │     notes, reminders, shared items, linked accounts
 │   └── original docker-entrypoint.sh  →  mandarons/icloud-drive (Drive and Photos)
 │         + sitecustomize.py: HTTP time limits, list of what is in iCloud
@@ -12,11 +12,11 @@ container iclouddr-<person>
 
 ## Image
 
-The `Dockerfile` starts from `mandarons/icloud-drive:2.3.0` **pinned by digest** (`ARG BASE=…@sha256:…`): an upstream release
+The `Dockerfile` starts from `mandarons/icloud-drive:2.4.0` **pinned by digest** (plus `apk upgrade` on every build since 0.3.2) (`ARG BASE=…@sha256:…`): an upstream release
 never gets in on its own (see [[Updates]]). On top it adds:
 
 - `isync` (mbsync) from the Alpine packages, for mail;
-- a **separate Python environment** in `/opt/pim/venv` with `pyicloud==2026.10.1` and `vdirsyncer==0.19.3`. The PIM's
+- a **separate Python environment** in `/opt/pim/venv` with `pyicloud==2026.11.2` and `vdirsyncer==0.21.0`. The PIM's
   libraries and iclouddr's never touch: upgrading one cannot break the other;
 - the PIM code in `/opt/pim/`;
 - `sitecustomize.py` in the `site-packages` of iclouddr's Python (3.14);
