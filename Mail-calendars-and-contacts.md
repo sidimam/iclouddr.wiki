@@ -13,8 +13,8 @@ In iCloud Control (user page → Linked accounts). The dashboard writes `/config
 ```
 
 - iCloud and Gmail need an **app-specific password** (appleid.apple.com, myaccount.google.com), not the account password.
-- Since 2024 Outlook.com requires OAuth: with a password alone sign-in is refused. For Outlook calendars, use the published
-  ICS link.
+- Since 2024 Outlook.com requires OAuth: with a password alone sign-in is refused. Since 0.4.0 Outlook and Gmail accounts can
+  be linked with read-only OAuth instead (see below); without it, Outlook calendars can still come from a published ICS link.
 - Passwords only go into temporary files with mode 600 in `/tmp`, removed at the end of the run.
 
 ## What it writes
@@ -44,10 +44,39 @@ in the dashboard):
 - A message deleted on the server stays in the Maildir with the `T` (trashed) flag: iCloud Control shows it as "no longer on
   the server".
 
+## Outlook and Gmail with OAuth (0.4.0)
+
+An Outlook or Gmail account can be linked with **read-only OAuth** from iCloud Control (3.46.0 or later, "Link with
+Microsoft/Google"): the person gives consent in their own browser, and the dashboard writes `"auth": "oauth"` and
+`"oauth": {provider, client_id, client_secret, refresh_token, connected_at}` into the account (mode 600). The apps are
+registered once by the administrator: see `docs/oauth-registrazione.md` in the icloud-control repository.
+
+| Service | Outlook (Microsoft Graph) | Gmail (Google APIs) |
+|---|---|---|
+| Mail | `Posta/<folder>/` (INBOX = Inbox), Maildir, Graph delta queries | `Posta/[Gmail]/Tutti i messaggi/`: the same folder as the IMAP copy, messages already there are not downloaded again (Message-ID) |
+| Files | `One Drive/<path>` | `Google Drive/<path>`; Docs/Sheets/Slides exported to .docx/.xlsx/.pptx, Drawings to .pdf |
+| Notes | `One Drive/OneNote/<notebook>/<group>/<section>/<page>.html`, images and attachments in `<page>_file/` | — |
+| Calendars | `Calendario/<calendar>/*.ics` converted from Graph (recurrences as RRULE; single modified occurrences are not) | Google CalDAV with the token: original `.ics` files |
+| Contacts | `Contatti/<address book>/*.vcf` (vCard 3.0) | Google CardDAV with the token, `Contatti/default/` |
+
+- Scopes: Graph `Mail.Read Files.Read Notes.Read Calendars.Read Contacts.Read offline_access User.Read`; Google
+  `gmail.readonly drive.readonly calendar.readonly contacts.readonly openid email`. No write scope.
+- The access token is renewed every hour. Microsoft rotates the refresh token on each renewal: the new one goes to
+  `/config/pim-state/<account>/oauth.json` (600). Revoked or expired access → a "link again" error in `pim-status.json`
+  (`accounts.<id>.oauth.ricollega`), shown and notified by iCloud Control.
+- The token is only sent to Microsoft or Google hosts over https; downloads that Graph redirects elsewhere (One Drive) go
+  without it. File and folder names from the cloud are cleaned (no `..`, `/` or control characters) and checked to stay
+  inside the destination folder.
+- Mail and files are never deleted from the NAS (a file moved on One Drive or Drive is moved here too); calendars and contacts
+  follow the server, and whatever disappears goes to `.cancellati-da-icloud/` as for iCloud. A calendar that cannot be read
+  (holidays, birthdays) does not stop the others and loses nothing.
+- Only the Python standard library: no new package in the image.
+
 ## Frequency
 
 - Mail every `PIM_MAIL_INTERVAL` seconds (900).
 - Calendars every `PIM_DAV_INTERVAL` seconds (3600), contacts every `PIM_CONTACTS_INTERVAL` seconds (86400, since 0.2.10).
+- One Drive, OneNote and Google Drive (OAuth accounts only) every `PIM_DRIVE_INTERVAL` seconds (3600, since 0.4.0).
 - "Sync now" in the dashboard creates `/config/pim-run-now` and starts everything right away.
 
 During the run the account status in `pim-status.json` is "in progress" (since 0.2.4); at the end it holds the result.
