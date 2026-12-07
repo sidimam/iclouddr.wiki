@@ -51,7 +51,14 @@ Python loads `sitecustomize` at startup, before iclouddr's code. The file adds:
 - **list of what is in iCloud (0.2.9)**: a `MetaPathFinder` wraps `src.sync_drive.sync_drive` and
   `src.sync_photos.sync_photos` / `_sync_albums_by_configuration` when they are imported. At the end of a run those functions
   already know which local files match items present in iCloud; the hook writes them to
-  `/config/elenco-icloud-{drive,foto}.json.gz` (see [[Output files|Output-files]]).
+  `/config/elenco-icloud-{drive,foto}.json.gz` (see [[Output files|Output-files]]);
+- **file names that stay in the folder (0.4.4)**: iCloud returns names URL-encoded and iclouddr decodes them with `unquote`
+  before building the local path, so a name like `..%2F..%2Fx` became `../../x` and could land outside the person's folder.
+  The hook replaces `unquote` in the modules that build paths (`src.drive_folder_processing`, `src.drive_parallel_download`,
+  `src.sync_drive`, `src.migration_check`, `src.photo_path_utils`) with `nome_sicuro`: a decoded `/` becomes `∕` (U+2215,
+  which looks the same), null bytes are dropped and a name that is just `.` or `..` becomes `_.`/`_..`. Ordinary names do not
+  change, so nothing is downloaded again. Both finders carry an `_iclouddr` marker and skip each other, so a second load of
+  `sitecustomize` cannot recurse.
 
 Every hook sits inside a `try`: an error there never prevents iclouddr from starting.
 
