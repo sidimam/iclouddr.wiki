@@ -77,6 +77,7 @@ registered once by the administrator: see `docs/oauth-registrazione.md` in the i
 - Mail every `PIM_MAIL_INTERVAL` seconds (900).
 - Calendars every `PIM_DAV_INTERVAL` seconds (3600), contacts every `PIM_CONTACTS_INTERVAL` seconds (86400, since 0.2.10).
 - One Drive, OneNote and Google Drive (OAuth accounts only) every `PIM_DRIVE_INTERVAL` seconds (3600, since 0.4.0).
+- Google Docs, Sheets and Slides above Google's 10 MB export limit stay on Google Drive only (since 0.4.3): the run still succeeds and they are listed in `accounts.<id>.drive.avvisi` of `pim-status.json` (name, path, dates, size when Google gives one, link), shown by iCloud Control as a yellow alert.
 - "Sync now" in the dashboard creates `/config/pim-run-now` and starts everything right away.
 
 During the run the account status in `pim-status.json` is "in progress" (since 0.2.4); at the end it holds the result.
