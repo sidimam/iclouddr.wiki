@@ -102,7 +102,7 @@ See [[Mail, calendars and contacts|Mail-calendars-and-contacts]].
 |---|---|---|
 | `icloud.log` | mandarons | Drive and Photos log |
 | `session_data/` | mandarons | Apple session |
-| `pim-status.json` | PIM | result, duration and counts of the last run, errors, shared items, account status, items set aside (`da_parte`, 0.3.0) |
+| `pim-status.json` | PIM | result, duration and counts of the last run, errors, shared items, account status, items set aside (`da_parte`, 0.3.0), cloud storage (`spazio` and `accounts.<id>.spazio`, 0.4.6), hash of the session used (`sessione`) and whether it had expired (`sessione_scaduta`, 0.4.6) |
 | `inventario/posta-<account>.json` | PIM (0.3.0) | message count of each server folder, for the mail comparison in iCloud Control |
 | `pim-accounts.json` | iCloud Control | linked accounts, with app-specific passwords (mode 600) |
 | `pim-state/` | PIM | mbsync and vdirsyncer state |

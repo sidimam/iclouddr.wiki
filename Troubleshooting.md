@@ -6,6 +6,14 @@ The logs show a request for a two-factor code or authentication errors, in iclou
 Dashboard (`#<user> auth` and then `#<user> 123456` to the Telegram bot, or "Send code" on the web page). The PIM uses the same
 session: it does not need a separate renewal.
 
+## Apple emails "your Apple Account was used to sign in to iCloud via a web browser" every night
+
+Up to 0.4.5 the notes and reminders run started again on every container start, and Appdata Backup restarts the containers
+every night. With a valid session pyicloud reuses it and Apple sends nothing; with an expired session it signs in again with
+the token, Apple asks for 2FA and emails the person. Since 0.4.6 the run waits for its usual time after a restart and, with an
+expired session, stops until the session is renewed from iCloud Control. Renew the session: the email stops and Drive and
+Photos start syncing again.
+
 ## The container reads an empty configuration
 
 `ENV_CONFIG_FILE_PATH=/config/config.yaml` is missing: without it mandarons reads `/app/config.yaml`, which is empty.
