@@ -107,3 +107,4 @@ See [[Mail, calendars and contacts|Mail-calendars-and-contacts]].
 | `pim-accounts.json` | iCloud Control | linked accounts, with app-specific passwords (mode 600) |
 | `pim-state/` | PIM | mbsync and vdirsyncer state |
 | `elenco-icloud-*.json.gz` | sitecustomize | what is in iCloud |
+| `accesso-apple.json` | sitecustomize (0.4.7) | only while Apple refuses the service at sign-in: since when (`dal`), last attempt (`ultimo`), attempts, next attempt (`prossimo`), HTTP code, error; removed when Apple answers again |

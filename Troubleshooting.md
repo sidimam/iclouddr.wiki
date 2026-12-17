@@ -6,6 +6,15 @@ The logs show a request for a two-factor code or authentication errors, in iclou
 Dashboard (`#<user> auth` and then `#<user> 123456` to the Telegram bot, or "Send code" on the web page). The PIM uses the same
 session: it does not need a separate renewal.
 
+## Renewing the session sends no code: "Failed to initiate srp authentication" (503)
+
+Apple sometimes answers one account's sign-in with 503 "Service Temporarily Unavailable" for hours or days, while the other
+accounts on the same IP sign in normally (seen on 16-17/12/2026). It is not a password problem. Up to 0.4.6 icloudpy's
+`icloud` CLI deleted the stored password at that point and waited at "Enter iCloud password", so iCloud Control's "Renew"
+never got a code. Since 0.4.7 the password stays, the CLI exits with 75 and the container retries on its own, every 30 min
+then up to every 6 hours (`accesso-apple.json`). Wait and renew later. If the password was already deleted by an older
+version, iCloud Control 3.57 says so ("the container has no Apple ID password"): enter it again with "Update password".
+
 ## Apple emails "your Apple Account was used to sign in to iCloud via a web browser" every night
 
 Up to 0.4.5 the notes and reminders run started again on every container start, and Appdata Backup restarts the containers

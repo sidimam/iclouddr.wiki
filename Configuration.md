@@ -43,6 +43,7 @@ Shared iCloud albums (shared streams) are not downloaded: with `all_albums: fals
 | `PIM_DAV_INTERVAL` | `3600` | calendars (1 hour) |
 | `PIM_CONTACTS_INTERVAL` | `86400` | contacts (24 hours; separate from calendars since 0.2.10) |
 | `PIM_SPACE_INTERVAL` | `21600` | cloud storage usage of Google, OneDrive and IMAP accounts (6 hours, since 0.4.6) |
+| `ICLOUDDR_ACCESSO_MAX_S` | `21600` | longest wait between sign-in attempts while Apple refuses the service (6 hours, since 0.4.7) |
 | `PIM_START_DELAY` | `120` | wait after the container starts |
 | `PIM_ONCE` | | `1` = a single run, then exit (testing) |
 | `PIM_STATUS` | `/config/pim-status.json` | status of the last run |
