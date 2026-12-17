@@ -108,3 +108,4 @@ See [[Mail, calendars and contacts|Mail-calendars-and-contacts]].
 | `pim-state/` | PIM | mbsync and vdirsyncer state |
 | `elenco-icloud-*.json.gz` | sitecustomize | what is in iCloud |
 | `accesso-apple.json` | sitecustomize (0.4.7) | only while Apple refuses the service at sign-in: since when (`dal`), last attempt (`ultimo`), attempts, next attempt (`prossimo`), HTTP code, error; removed when Apple answers again |
+| `pausa.json` | written by iCloud Control 3.63 (read by iclouddr 0.4.8) | drives on pause: `icloud` (since when, epoch seconds; 0 = running) and `accounts` (`{"<account id>": since}`) for Google Drive and OneDrive; delete it or set the values to 0 to resume |

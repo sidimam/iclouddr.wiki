@@ -59,6 +59,7 @@ Shared iCloud albums (shared streams) are not downloaded: with `all_albums: fals
 | `ICLOUDDR_HTTP_DEADLINE` | `300` | maximum time to receive a response's headers (0.2.8) |
 | `ICLOUDDR_ELENCO` | `1` | `0` does not write the list of what is in iCloud (0.2.9) |
 | `ICLOUDDR_ELENCO_DIR` | `/config` | where to write the list |
+| `ICLOUDDR_PAUSA` | `/config/pausa.json` | file with the drives paused by iCloud Control (0.4.8); read by the iCloud Drive hook and by the PIM module |
 
 ### From the original image
 
