@@ -15,6 +15,10 @@ never got a code. Since 0.4.7 the password stays, the CLI exits with 75 and the 
 then up to every 6 hours (`accesso-apple.json`). Wait and renew later. If the password was already deleted by an older
 version, iCloud Control 3.57 says so ("the container has no Apple ID password"): enter it again with "Update password".
 
+**If the 503 never ends** (from 2026-12-11): Apple started requiring the `X-Apple-Frame-Id` header on `signin/init`
+and answers 503 without it, so only accounts that must sign in again are hit. Update to 0.4.9 or later, which sends it,
+then enter the password with "Update password" if it is missing: the 2FA code arrives on the person's devices.
+
 ## Apple emails "your Apple Account was used to sign in to iCloud via a web browser" every night
 
 Up to 0.4.5 the notes and reminders run started again on every container start, and Appdata Backup restarts the containers
