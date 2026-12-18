@@ -41,6 +41,16 @@ in the dashboard):
   stays on the NAS as an archive; before, mbsync stopped every run with "far side box … cannot be opened anymore".
 - **One error per service** (since 0.2.13): `pim-status.json` has `errors` (`mail`, `calendar`, `contacts`) for each account, so
   a mail error no longer stops calendars and contacts. `error` still holds all of them joined.
+- **Only what changed** (since 0.4.10): before mbsync, one IMAP session reads every folder with its counts (`LIST-STATUS`,
+  RFC 5819, one command instead of one `STATUS` per folder) and `HIGHESTMODSEQ` (CONDSTORE, RFC 7162), which changes even
+  when a message is only read or moved. Compared with the last successful run (`/config/pim-state/<account>/posta-stato.json`):
+  - nothing changed: mbsync does not run;
+  - some folders changed: mbsync runs on those only;
+  - first run, missing counts, no `HIGHESTMODSEQ`: mbsync runs on every folder, and in any case every
+    `PIM_POSTA_COMPLETA_S` (6 hours).
+
+  `pim-status.json` shows `"mbsync": "nessuna" | "<n>" | "tutte"` for each run. Servers without these extensions work as
+  before. With 112 folders and 68,000 messages a run with no new mail went from 75–99 s to about 1.5 s.
 - A message deleted on the server stays in the Maildir with the `T` (trashed) flag: iCloud Control shows it as "no longer on
   the server".
 

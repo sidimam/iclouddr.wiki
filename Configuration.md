@@ -40,6 +40,7 @@ Shared iCloud albums (shared streams) are not downloaded: with `all_albums: fals
 | `PIM_PERSON` | `/icloud/persona` | the person's folder for linked accounts |
 | `PIM_INTERVAL` | `86400` | seconds between notes and reminders runs (24 hours since 0.2.10; 6 hours before) |
 | `PIM_MAIL_INTERVAL` | `900` | mail of linked accounts (15 minutes) |
+| `PIM_POSTA_COMPLETA_S` | `21600` | mbsync on every mail folder at least this often; in between only the folders the server reports as changed (6 hours, since 0.4.10) |
 | `PIM_DAV_INTERVAL` | `3600` | calendars (1 hour) |
 | `PIM_CONTACTS_INTERVAL` | `86400` | contacts (24 hours; separate from calendars since 0.2.10) |
 | `PIM_SPACE_INTERVAL` | `21600` | cloud storage usage of Google, OneDrive and IMAP accounts (6 hours, since 0.4.6) |
